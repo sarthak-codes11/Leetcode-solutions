@@ -1,19 +1,31 @@
 class Solution {
     public int[] numberGame(int[] nums) {
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
-        for (int x : nums) minHeap.add(x);
-        int[] ans = new int[nums.length];
-        int k = 0;
-        while (!minHeap.isEmpty()) {
-            int aliceNum = minHeap.poll();
-            if (minHeap.isEmpty()) {
-                ans[k++] = aliceNum;
-                break;
-            }
-            int bobNum = minHeap.poll();
-            ans[k++] = bobNum;
-            ans[k++] = aliceNum;
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        for(int num : nums){
+            pq.add(num);
         }
-        return ans;
+
+        int i = 0;
+        while(!pq.isEmpty()){
+            int y = pq.poll();
+            int x = pq.poll();
+            nums[i++] = x;
+            nums[i++] = y;
+        }
+
+        return nums;
+        // int n = nums.length;
+        // int[] arr = new int[n];
+
+        // Arirays.sort(nums);
+        // for(int i = 0 ; i < n-1; i+=2){
+        //     int temp = nums[i];
+        //     nums[i] = nums[i+1];
+        //     nums[i+1] = temp;
+        // }
+
+        // return nums;
     }
 }
